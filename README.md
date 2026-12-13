@@ -16,11 +16,13 @@ Masroofi is a simple, Arabic (RTL) web application that helps university student
 |---|---|
 | Registration & login | Create an account and sign in. Passwords are hashed (SHA-256 with the email as salt) before being stored. Never stored as plain text. |
 | Session management | The session is saved with an expiry time (24 hours); expired sessions are cleared automatically. |
-| Protected routes | Dashboard, Add/Edit, Converter and Profile require login. Visitors are redirected to the login page and sent back to the page they wanted after logging in. Logged-in users are redirected away from Login/Register. |
-| Profile management | View account info, edit name and monthly budget, log out. |
+| Protected routes | Dashboard, Add/Edit, Report, Converter and Profile require login. Visitors are redirected to the login page and sent back to the page they wanted after logging in. Logged-in users are redirected away from Login/Register. |
+| Profile management | View account info, edit name and monthly budget, set category limits, log out. |
 | Expenses (CRUD) | Add, edit and delete expenses (title, amount, category, date, note). Each user has their own list. |
 | Search & filter | Search by title and filter by category; shows the count and total of the results. |
 | Monthly budget | Statistics cards and a progress bar showing how much of the monthly budget was spent, with a warning when it is exceeded. |
+| Category limits | A monthly spending limit for each category (food, transport, …) with progress bars, a warning near 80% and an alert when a limit is exceeded, also shown live while adding an expense. |
+| Expense report | Full report for all time, this month, a chosen month or a date range: summary cards, category breakdown, monthly summary, detailed table, CSV export and print / save as PDF. |
 | Currency converter (external API) | Converts any SAR amount to 13 currencies using the [Frankfurter API](https://frankfurter.dev), with loading indicator, error handling and user feedback. |
 | Form validation | All forms validate input and show clear error messages under each field. |
 | Data persistence | All data is saved in the browser's `localStorage`. |
@@ -68,15 +70,17 @@ npm run preview  # preview the production build
 
 - **Netlify:** build command `npm run build`, publish directory `dist`. The `public/_redirects` file makes page refresh work on all routes.
 - **Vercel:** import the repository; Vite is detected automatically.
+- **GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on every push to `main` (the base path is set with `VITE_BASE_PATH`).
 
 ## How to use
 
 1. Open the home page and click **"ابدأ الآن مجانًا"** (Start now) to register.
 2. After registering you land on **مصاريفي** (My expenses). Click **"+ إضافة مصروف"** to add an expense.
 3. Use the search box and category filter to find expenses; use **تعديل / حذف** (Edit / Delete) on any item.
-4. Go to **حسابي** (My account) to set your monthly budget, then return to the dashboard to see the progress bar.
-5. Go to **تحويل العملات** (Currency converter), pick a currency and click **حوّل** (Convert).
-6. Click **خروج** (Logout) to end the session.
+4. Go to **حسابي** (My account) to set your monthly budget and category limits, then return to the dashboard to see the progress bars.
+5. Open **التقرير** (Report) to view the full report, filter it by period or category, export it as CSV, or print it.
+6. Go to **تحويل العملات** (Currency converter), pick a currency and click **حوّل** (Convert).
+7. Click **خروج** (Logout) to end the session.
 
 ## Project structure
 
@@ -97,10 +101,11 @@ src/
 │   ├── FormField.jsx        # label + input + error message
 │   ├── ExpenseItem.jsx / .css
 │   ├── StatCard.jsx / .css
+│   ├── CategoryLimitsForm.jsx / .css  # form for per-category limits
 │   └── Loading.jsx / .css
 ├── pages/                   # one file per page (+ its CSS)
 │   ├── Home, Register, Login, Dashboard,
-│   ├── ExpenseForm (add + edit), Converter, Profile, NotFound
+│   ├── ExpenseForm (add + edit), Report, Converter, Profile, NotFound
 ├── data/
 │   ├── categories.js        # expense categories
 │   └── currencies.js        # currencies for the converter
@@ -109,6 +114,7 @@ src/
     ├── hash.js              # password hashing (SHA-256)
     ├── validation.js        # email / number validation
     ├── format.js            # money & date formatting
+    ├── limits.js            # category totals & limit status
     └── currencyApi.js       # Frankfurter API call + error handling
 ```
 
@@ -122,6 +128,7 @@ src/
 | `/dashboard` | My expenses (stats, budget, search, list) | Logged in |
 | `/add` | Add expense | Logged in |
 | `/edit/:id` | Edit expense | Logged in |
+| `/report` | Expense report (filters, CSV, print) | Logged in |
 | `/converter` | Currency converter (API) | Logged in |
 | `/profile` | My account | Logged in |
 | `*` | 404 page | Everyone |

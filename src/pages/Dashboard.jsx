@@ -1,8 +1,8 @@
 // =============================================
 // لوحة المصاريف: الإحصائيات + البحث والفلترة + قائمة المصاريف
 // =============================================
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useExpenses } from "../hooks/useExpenses";
 import { CATEGORIES } from "../data/categories";
@@ -17,9 +17,17 @@ export default function Dashboard() {
   const { user } = useAuth();
   const { expenses, deleteExpense } = useExpenses();
   const location = useLocation();
+  const navigate = useNavigate();
 
   // رسالة نجاح (مثلاً جاية من صفحة الإضافة/التعديل، أو بعد الحذف)
   const [message, setMessage] = useState(location.state?.message || "");
+
+  // بعد ما نقرأ الرسالة نمسحها من سجل المتصفح، عشان ما ترجع تظهر لو سوّينا تحديث للصفحة
+  useEffect(() => {
+    if (location.state?.message) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location, navigate]);
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");

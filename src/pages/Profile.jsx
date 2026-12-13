@@ -1,8 +1,8 @@
 // =============================================
 // صفحة حسابي: عرض بيانات الحساب + تعديل الاسم والميزانية + تسجيل الخروج
 // =============================================
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useExpenses } from "../hooks/useExpenses";
 import FormField from "../components/FormField";
@@ -13,6 +13,15 @@ export default function Profile() {
   const { user, updateProfile, logout } = useAuth();
   const { expenses } = useExpenses();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // رابط مثل /profile#category-limits: ننزل مباشرة لقسم حدود التصنيفات
+  // (React Router ما ينزل للـ # تلقائياً)
+  useEffect(() => {
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [location.hash]);
 
   const [name, setName] = useState(user.name);
   const [budget, setBudget] = useState(user.budget ? String(user.budget) : "");
