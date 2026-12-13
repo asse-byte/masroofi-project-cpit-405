@@ -14,7 +14,7 @@ import "./index.css";
 // ملاحظة 2: useTransitions={false} يخلي التنقل بين الصفحات فوري،
 // وهذا يمنع مشكلة إن زر "خروج" يودّيك لصفحة الدخول بدل الرئيسية
 createRoot(document.getElementById("root")).render(
-  <BrowserRouter useTransitions={false}>
+  <BrowserRouter basename={import.meta.env.BASE_URL} useTransitions={false}>
     <AuthProvider>
       <App />
     </AuthProvider>
