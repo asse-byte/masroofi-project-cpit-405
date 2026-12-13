@@ -1,0 +1,60 @@
+/* ===== صفحة حسابي ===== */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.profile-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-info {
+  text-align: center;
+}
+
+.profile-info h2 {
+  margin: 10px 0 0;
+}
+
+.profile-info p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.profile-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  text-align: right;
+}
+
+.profile-info li {
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* دائرة الحرف الأول من الاسم */
+.avatar {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--main-color);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}

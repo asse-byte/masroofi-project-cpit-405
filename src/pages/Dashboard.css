@@ -1,0 +1,206 @@
+/* ===== لوحة المصاريف ===== */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* زر "إضافة مصروف" في الأعلى */
+.dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.add-btn {
+  margin-top: 4px;
+}
+
+/* ----- بطاقات الإحصائيات ----- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+/* ----- شريط الميزانية ----- */
+.budget-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.budget-box p {
+  margin: 0 0 8px;
+}
+
+.over-budget {
+  color: var(--danger);
+}
+
+.progress {
+  height: 12px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--main-color);
+  transition: width 0.3s;
+}
+
+.progress-warning {
+  background: var(--warning);
+}
+
+.progress-full {
+  background: var(--danger);
+}
+
+/* ----- حدود التصنيفات ----- */
+.category-limits-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.category-limits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.category-limits-header h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.limits-warning-summary {
+  margin: 4px 0 0;
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.limits-empty-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.category-limits-editor {
+  padding-top: 12px;
+  margin-bottom: 14px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+
+.category-limits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.category-limit-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--bg);
+}
+
+.category-limit-item.limit-exceeded {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.category-limit-item.limit-warning {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.category-limit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.limit-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.limit-badge-ok {
+  background: var(--main-light);
+  color: var(--main-dark);
+}
+
+.limit-badge-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.limit-badge-exceeded {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.category-limit-numbers {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ----- البحث والفلترة ----- */
+.toolbar {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+
+/* ----- القائمة ----- */
+.results-info {
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.expense-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.empty p {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* ----- الجوال ----- */
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .category-limits-grid {
+    grid-template-columns: 1fr;
+  }
+  .toolbar {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

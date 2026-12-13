@@ -1,0 +1,61 @@
+/* ===== عنصر مصروف واحد ===== */
+.expense-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.expense-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.expense-info h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.expense-meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* التاريخ يظهر من اليسار لليمين وما ينقسم على سطرين */
+.expense-date {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.expense-note {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+
+.expense-amount {
+  font-size: 1.1rem;
+  color: var(--main-dark);
+  white-space: nowrap;
+}
+
+.expense-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* على الجوال: الأزرار تنزل لسطر جديد */
+@media (max-width: 640px) {
+  .expense-item {
+    flex-wrap: wrap;
+  }
+  .expense-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

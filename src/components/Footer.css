@@ -1,0 +1,16 @@
+/* ===== أسفل الصفحة ===== */
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer-small {
+  font-size: 0.85rem;
+}

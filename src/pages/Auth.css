@@ -1,0 +1,27 @@
+/* ===== صفحتا الدخول والتسجيل ===== */
+.auth-page {
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card h1 {
+  text-align: center;
+}
+
+.auth-card .page-subtitle {
+  text-align: center;
+}
+
+.auth-card .btn-full {
+  margin-top: 8px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin: 20px 0 0;
+}

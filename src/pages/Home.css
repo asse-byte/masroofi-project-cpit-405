@@ -1,0 +1,49 @@
+/* ===== الصفحة الرئيسية ===== */
+.hero {
+  text-align: center;
+  padding: 40px 16px;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  color: var(--main-dark);
+}
+
+.hero-text {
+  max-width: 600px;
+  margin: 0 auto 28px;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-btn {
+  padding: 12px 28px;
+  font-size: 1.1rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.feature {
+  text-align: center;
+}
+
+.feature h2 {
+  font-size: 1.15rem;
+  margin: 8px 0 4px;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--muted);
+}
