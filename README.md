@@ -2,6 +2,15 @@
 
 **CPIT 405 – Web Application Development · Group Project**
 
+**Live site:** https://asse-byte.github.io/masroofi-project-cpit-405/
+
+**Test account** (ready in any browser, with sample expenses, a monthly budget and category limits):
+
+- Email: `cisseabdoulmalick120@gmail.com`
+- Password: `Dada4545`
+
+You can also create a new account on the register page.
+
 Masroofi is a simple, Arabic (RTL) web application that helps university students and expatriates record their daily expenses, see where their money goes, stay within a monthly budget, and convert their spending to other currencies using live exchange rates.
 
 ## Who benefits?
@@ -68,6 +77,8 @@ npm run preview  # preview the production build
 
 ## Deployment
 
+The live version is hosted on GitHub Pages: **https://asse-byte.github.io/masroofi-project-cpit-405/**
+
 - **Netlify:** build command `npm run build`, publish directory `dist`. The `public/_redirects` file makes page refresh work on all routes.
 - **Vercel:** import the repository; Vite is detected automatically.
 - **GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on every push to `main` (the base path is set with `VITE_BASE_PATH`).
@@ -108,7 +119,8 @@ src/
 │   ├── ExpenseForm (add + edit), Report, Converter, Profile, NotFound
 ├── data/
 │   ├── categories.js        # expense categories
-│   └── currencies.js        # currencies for the converter
+│   ├── currencies.js        # currencies for the converter
+│   └── demoAccount.js       # built-in test account + sample expenses
 └── utils/
     ├── storage.js           # localStorage helpers
     ├── hash.js              # password hashing (SHA-256)

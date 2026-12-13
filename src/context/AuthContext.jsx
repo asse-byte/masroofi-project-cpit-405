@@ -5,6 +5,7 @@
 import { createContext, useContext, useState } from "react";
 import { readData, saveData, removeData } from "../utils/storage";
 import { hashPassword } from "../utils/hash";
+import { ensureDemoAccount } from "../data/demoAccount";
 
 const AuthContext = createContext(null);
 
@@ -19,6 +20,8 @@ function withoutPassword(user) {
 
 // عند فتح الموقع: نقرأ الجلسة المحفوظة ونتأكد أنها ما انتهت
 function loadSession() {
+  ensureDemoAccount(); // الحساب التجريبي متاح في أي متصفح
+
   const session = readData("session", null);
   if (!session) return null;
 
